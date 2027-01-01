@@ -91,6 +91,13 @@ const fineBtn = mkBtn(gStyle, '精緻渲染', () => {
 for (const k in V) mkBtn(gCam, k, () => view(...V[k]));
 mkBtn(gLight, '光線：固定', (b) => { sun.follow = !sun.follow; b.textContent = sun.follow ? '光線：跟隨鏡頭' : '光線：固定'; b.classList.toggle('on', sun.follow); dirty(); });
 const underBtn = mkBtn(gLight, '底部打光', () => setUnderLight(!sun.under));
+const HIDE_CLOTH_KEY = 'sheri_hide_cloth_unlocked';
+let hideClothUnlocked = false;
+try { hideClothUnlocked = localStorage.getItem(HIDE_CLOTH_KEY) === '1'; } catch {}
+const unlockHideCloth = () => {
+  hideClothUnlocked = true;
+  try { localStorage.setItem(HIDE_CLOTH_KEY, '1'); } catch {}
+};
 const applyToggleBody = () => {
   if (!fullBodyLoaded) {
     hideClothBtn.textContent = '載入中…';
@@ -102,7 +109,7 @@ const askHideClothPass = (onPass) => {
   gateOk = onPass;
   if (!gateEl) {
     gateEl = document.createElement('div'); gateEl.id = 'gate';
-    gateEl.innerHTML = '<form class="gbox"><h3>隱藏衣服確認</h3><p>請輸入遊戲名稱以隱藏衣服：</p><input type="text" autocomplete="off" spellcheck="false" placeholder="輸入遊戲英文名稱"><div class="gerr"></div><div class="gact"><button type="button" class="gcx">取消</button><button type="submit" class="on">確認</button></div></form>';
+    gateEl.innerHTML = '<form class="gbox"><h3>隱藏衣服確認</h3><p>請輸入遊戲名稱以隱藏衣服（僅需輸入一次）：</p><input type="text" autocomplete="off" spellcheck="false" placeholder="輸入遊戲英文名稱"><div class="gerr"></div><div class="gact"><button type="button" class="gcx">取消</button><button type="submit" class="on">確認</button></div></form>';
     const form = gateEl.querySelector('form'), inp = gateEl.querySelector('input'), err = gateEl.querySelector('.gerr'), cx = gateEl.querySelector('.gcx');
     const close = () => { gateEl.classList.remove('open'); gateOk = null; inp.value = ''; err.textContent = ''; };
     cx.onclick = close;
@@ -110,7 +117,7 @@ const askHideClothPass = (onPass) => {
     gateEl.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
     form.onsubmit = (e) => {
       e.preventDefault();
-      if (inp.value.trim().toLowerCase() === 'unlight') { const fn = gateOk; close(); fn?.(); }
+      if (inp.value.trim().toLowerCase() === 'unlight') { unlockHideCloth(); const fn = gateOk; close(); fn?.(); }
       else { err.textContent = '遊戲名稱不正確，請重新輸入'; inp.focus(); inp.select(); }
     };
     document.body.append(gateEl);
@@ -122,9 +129,10 @@ const askHideClothPass = (onPass) => {
 };
 const requestToggleBody = () => {
   if (views.getMode() === 'body') { views.toggleBody(); return; }
+  if (hideClothUnlocked) { applyToggleBody(); return; }
   askHideClothPass(applyToggleBody);
 };
-const hideClothBtn = mkBtn(gCloth, '隱藏衣服', requestToggleBody, '隱藏全部衣物顯示完整身體（需輸入遊戲名稱確認；第一次按時延遲建置，不拖慢初始載入）');
+const hideClothBtn = mkBtn(gCloth, '隱藏衣服', requestToggleBody, '隱藏全部衣物顯示完整身體（首次需輸入遊戲名稱確認；第一次按時延遲建置，不拖慢初始載入）');
 const hideSkirtBtn = mkBtn(gCloth, '隱藏外裙', () => views.toggleSkirt(), '只隱藏外裙片，顯示內層襯裙與完整燈籠褲');
 const spinBtn = mkBtn(gAct, '自動旋轉', () => setSpin(!spin)), setSpin = (on) => { spin = on; spinBtn.classList.toggle('on', on); };
 { const W = [['細', 0.85], ['中', 1.3], ['粗', 1.9], ['關', 0]]; let i = 0; mkBtn(gLight, '描邊：細', (b) => { i = (i + 1) % W.length; U.uLine.value = W[i][1]; b.textContent = '描邊：' + W[i][0]; b.classList.toggle('on', !!W[i][1]); dirty(); }).classList.add('on'); }
