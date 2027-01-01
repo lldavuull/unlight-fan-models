@@ -1,0 +1,16 @@
+{
+  "name": "unlight-11-sheri",
+  "version": "1.0.0",
+  "description": "UNLIGHT 同人 3D 模型：11 雪莉（Sheri）",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "glb:fast": "node export_glb.mjs --fast",
+    "glb": "node export_glb.mjs",
+    "glb:hd": "node export_glb.mjs --hd"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

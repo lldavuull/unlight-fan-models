@@ -1,0 +1,15 @@
+{
+  "name": "unlight-34-stacia",
+  "version": "1.0.0",
+  "description": "UNLIGHT 同人 3D 模型：34 史塔夏（Stacia）",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "glb": "node export_glb.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "polygon-clipping": "^0.15.7",
+    "three": "^0.188.0"
+  }
+}

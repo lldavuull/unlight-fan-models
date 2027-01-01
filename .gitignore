@@ -1,0 +1,28 @@
+# 模型檔放在 GitHub Releases，不進 git
+*.glb
+*.gltf
+*.fbx
+*.vrm
+*.blend
+*.blend1
+*.zip
+
+# 圖片預設不收，避免誤放官方圖；只收自己算的預覽圖
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.avif
+*.gif
+*.psd
+!characters/*/renders/*.png
+!characters/*/renders/*.jpg
+
+# 建置產物與相依套件
+node_modules/
+dist/
+_site/
+
+__pycache__/
+.DS_Store
+Thumbs.db
